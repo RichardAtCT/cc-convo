@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Conversations</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="logo">Claude Code Conversations</h1>
+            <div class="header-actions">
+                <input type="text" id="search-input" class="search-input" placeholder="Search conversations...">
+                <div class="scan-group">
+                    <button id="scan-btn" class="btn btn-primary">Rescan</button>
+                    <span class="scan-hint">Shift+click to force</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar" id="sidebar">
+                <nav class="nav">
+                    <a href="#/" class="nav-link active" data-view="dashboard">Dashboard</a>
+                </nav>
+                <div class="projects-list" id="projects-list">
+                    <!-- Projects loaded dynamically -->
+                </div>
+            </aside>
+
+            <main class="content" id="main-content">
+                <!-- Content loaded dynamically -->
+            </main>
+            <div class="loading hidden" id="loading">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <template id="dashboard-template">
+        <div class="dashboard">
+            <section class="section">
+                <h2>Recent Conversations</h2>
+                <div class="conversations-grid" id="recent-conversations">
+                    <!-- Conversations loaded dynamically -->
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="project-template">
+        <div class="project-view">
+            <div class="project-header">
+                <h2 id="project-title"></h2>
+                <span class="conversation-count" id="conversation-count"></span>
+            </div>
+            <div class="conversations-list" id="project-conversations">
+                <!-- Conversations loaded dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <template id="conversation-template">
+        <div class="conversation-view">
+            <div class="conversation-header">
+                <div class="conversation-meta">
+                    <h2 id="conv-title"></h2>
+                    <div class="meta-details" id="conv-meta"></div>
+                </div>
+                <div class="conversation-actions">
+                    <button id="generate-summary-btn" class="btn btn-secondary">Generate Summary</button>
+                </div>
+            </div>
+            <div class="summary-box" id="summary-box">
+                <strong>Summary:</strong>
+                <span id="summary-text"></span>
+            </div>
+            <div class="messages-list" id="messages-list">
+                <!-- Messages loaded dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <template id="conversation-card-template">
+        <a href="" class="conversation-card">
+            <div class="card-header">
+                <span class="project-name"></span>
+                <span class="date"></span>
+            </div>
+            <div class="card-preview"></div>
+            <div class="card-meta">
+                <span class="message-count"></span>
+                <span class="token-count"></span>
+            </div>
+            <div class="card-summary"></div>
+        </a>
+    </template>
+
+    <template id="message-template">
+        <div class="message">
+            <div class="message-header">
+                <span class="role"></span>
+                <span class="timestamp"></span>
+            </div>
+            <div class="message-content"></div>
+            <div class="message-tools"></div>
+        </div>
+    </template>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

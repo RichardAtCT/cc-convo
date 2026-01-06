@@ -1,0 +1,62 @@
+[tool.poetry]
+name = "cc-convo"
+version = "0.1.0"
+description = "A web application for viewing and summarising Claude Code conversations"
+authors = ["Richard Atkinson"]
+license = "MIT"
+readme = "README.md"
+packages = [{include = "cc_convo", from = "src"}]
+keywords = ["claude", "conversation", "viewer", "anthropic", "claude-code"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Documentation",
+]
+
+[tool.poetry.urls]
+"Homepage" = "https://github.com/RichardAtCT/cc-convo"
+"Repository" = "https://github.com/RichardAtCT/cc-convo"
+"Bug Tracker" = "https://github.com/RichardAtCT/cc-convo/issues"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.34.0"}
+aiosqlite = "^0.20.0"
+python-dateutil = "^2.9.0"
+claude-agent-sdk = "^0.1.18"
+jinja2 = "^3.1.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.8.0"
+pytest = "^8.0.0"
+pytest-asyncio = "^0.24.0"
+pytest-cov = "^6.0.0"
+httpx = "^0.28.0"
+
+[tool.poetry.scripts]
+cc-convo = "cc_convo.main:run"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
